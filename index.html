@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Click Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🎯 Button Click Challenge</h1>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Time:</span>
+                    <span id="timer">30</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Level:</span>
+                    <span id="level">1</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div id="game-screen" class="game-screen">
+                <div id="start-screen" class="screen active">
+                    <h2>Welcome to Button Click Challenge!</h2>
+                    <p>Click as many buttons as you can before time runs out!</p>
+                    <p>Each button gives you points, but watch out - they move faster as you level up!</p>
+                    <button id="start-btn" class="btn-primary">Start Game</button>
+                </div>
+
+                <div id="play-screen" class="screen">
+                    <div id="game-area" class="game-area">
+                        <!-- Buttons will be dynamically generated here -->
+                    </div>
+                </div>
+
+                <div id="game-over-screen" class="screen">
+                    <h2>Game Over!</h2>
+                    <div class="final-stats">
+                        <p>Final Score: <span id="final-score">0</span></p>
+                        <p>Level Reached: <span id="final-level">1</span></p>
+                        <p>Buttons Clicked: <span id="buttons-clicked">0</span></p>
+                    </div>
+                    <button id="restart-btn" class="btn-primary">Play Again</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
