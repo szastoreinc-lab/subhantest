@@ -1,0 +1,583 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+    min-height: 100vh;
+    color: #333;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.game-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-bottom: 3px solid #ff6b6b;
+}
+
+.game-header h1 {
+    font-size: 2.5rem;
+    color: #4a5568;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.stat-label {
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.sound-btn {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.sound-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.game-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.game-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.building-zone {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    flex: 1;
+}
+
+.house-canvas {
+    width: 100%;
+    height: 600px;
+    background: linear-gradient(135deg, #f7fafc, #edf2f7);
+    border-radius: 15px;
+    border: 3px solid #e2e8f0;
+    position: relative;
+    overflow: hidden;
+}
+
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+.toolbar {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.tool-section {
+    margin-bottom: 25px;
+}
+
+.tool-section h3 {
+    color: #4a5568;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 5px;
+}
+
+.tool-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.tool-btn {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 15px 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.tool-btn:hover {
+    background: rgba(255, 255, 255, 1);
+    border-color: #cbd5e0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tool-btn.active {
+    background: linear-gradient(45deg, #4ecdc4, #45b7d1);
+    border-color: #4ecdc4;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+}
+
+.tool-icon {
+    font-size: 2rem;
+}
+
+.tool-btn span {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.cost {
+    font-size: 0.8rem;
+    color: #718096;
+    background: rgba(113, 128, 150, 0.1);
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+.tool-btn.active .cost {
+    color: white;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.room-info, .room-types, .achievements, .actions {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.room-info h3, .room-types h3, .achievements h3 {
+    color: #4a5568;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 5px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.room-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.room-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: rgba(247, 250, 252, 0.8);
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.achievement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.achievement {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(247, 250, 252, 0.8);
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.achievement span:first-child {
+    font-size: 1.5rem;
+}
+
+.achievement span:nth-child(2) {
+    flex: 1;
+    font-weight: bold;
+}
+
+.status {
+    font-size: 1.2rem;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.action-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.instructions {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.instructions h3 {
+    color: #4a5568;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.instructions ul {
+    list-style: none;
+    padding: 0;
+}
+
+.instructions li {
+    padding: 5px 0;
+    color: #718096;
+}
+
+.instructions li:before {
+    content: "🎯 ";
+    margin-right: 8px;
+}
+
+/* House building elements */
+.house-element {
+    position: absolute;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.house-element:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.house-element.selected {
+    outline: 3px solid #ff6b6b;
+    outline-offset: 2px;
+}
+
+/* Foundation elements */
+.wall {
+    background: linear-gradient(45deg, #8b4513, #a0522d);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.door {
+    background: linear-gradient(45deg, #8b4513, #a0522d);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.window {
+    background: linear-gradient(45deg, #87ceeb, #98fb98);
+    color: #2d3748;
+}
+
+/* Bedroom Furniture */
+.nightstand {
+    background: linear-gradient(45deg, #8b4513, #a0522d);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.dresser {
+    background: linear-gradient(45deg, #8b4513, #a0522d);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.wardrobe {
+    background: linear-gradient(45deg, #8b4513, #a0522d);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Living Room Furniture */
+.coffee-table {
+    background: linear-gradient(45deg, #8b4513, #a0522d);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.armchair {
+    background: linear-gradient(45deg, #4ecdc4, #45b7d1);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.bookshelf {
+    background: linear-gradient(45deg, #8b4513, #a0522d);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Kitchen Furniture */
+.kitchen-table {
+    background: linear-gradient(45deg, #8b4513, #a0522d);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.kitchen-chair {
+    background: linear-gradient(45deg, #4ecdc4, #45b7d1);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.cabinet {
+    background: linear-gradient(45deg, #8b4513, #a0522d);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.island {
+    background: linear-gradient(45deg, #8b4513, #a0522d);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Bathroom Furniture */
+.toilet {
+    background: linear-gradient(45deg, #e2e8f0, #cbd5e0);
+    color: #2d3748;
+}
+
+.bathtub {
+    background: linear-gradient(45deg, #e2e8f0, #cbd5e0);
+    color: #2d3748;
+}
+
+.sink {
+    background: linear-gradient(45deg, #e2e8f0, #cbd5e0);
+    color: #2d3748;
+}
+
+.shower {
+    background: linear-gradient(45deg, #e2e8f0, #cbd5e0);
+    color: #2d3748;
+}
+
+/* Appliance elements */
+.fridge {
+    background: linear-gradient(45deg, #cbd5e0, #a0aec0);
+    color: #2d3748;
+}
+
+.stove {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.tv {
+    background: linear-gradient(45deg, #2d3748, #4a5568);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Decoration elements */
+.plant {
+    background: linear-gradient(45deg, #68d391, #48bb78);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.lamp {
+    background: linear-gradient(45deg, #f6ad55, #ed8936);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.picture {
+    background: linear-gradient(45deg, #e2e8f0, #cbd5e0);
+    color: #2d3748;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    .game-main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+    }
+    
+    .side-panel {
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-header h1 {
+        font-size: 2rem;
+    }
+    
+    .game-stats {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .tool-group {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+    
+    .house-canvas {
+        height: 400px;
+    }
+    
+    .tool-icon {
+        font-size: 1.5rem;
+    }
+}
+
+/* Animation for placed items */
+@keyframes placeItem {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.house-element.placed {
+    animation: placeItem 0.3s ease-out;
+}
+
+/* Budget warning */
+.budget-warning {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24) !important;
+    color: white !important;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Achievement unlock animation */
+@keyframes unlockAchievement {
+    0% {
+        transform: scale(1);
+        background: rgba(247, 250, 252, 0.8);
+    }
+    50% {
+        transform: scale(1.05);
+        background: linear-gradient(45deg, #68d391, #48bb78);
+        color: white;
+    }
+    100% {
+        transform: scale(1);
+        background: linear-gradient(45deg, #68d391, #48bb78);
+        color: white;
+    }
+}
+
+.achievement.unlocked {
+    animation: unlockAchievement 0.5s ease-out;
+}

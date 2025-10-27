@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Shapes Game</title>
+    <link rel="stylesheet" href="blocks-style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🐾 Animal Shapes Challenge</h1>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Lines:</span>
+                    <span id="lines">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Level:</span>
+                    <span id="level">1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Next:</span>
+                    <div id="next-block" class="next-block"></div>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Sound:</span>
+                    <button id="sound-toggle" class="sound-btn">🔊</button>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Music:</span>
+                    <button id="music-toggle" class="sound-btn">🎵</button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div id="game-screen" class="game-screen">
+                <div id="start-screen" class="screen active">
+                    <h2>Welcome to Animal Shapes!</h2>
+                    <p>Drop adorable animal shapes and clear lines to score points!</p>
+                    <div class="controls">
+                        <p><strong>Controls:</strong></p>
+                        <p>🖱️ Click to place animals</p>
+                        <p>⌨️ Arrow keys to move</p>
+                        <p>🔄 Space to rotate</p>
+                        <p>⬇️ Down arrow to drop faster</p>
+                    </div>
+                    <div class="game-rules">
+                        <p><strong>Rules:</strong></p>
+                        <p>• Complete horizontal lines to clear them</p>
+                        <p>• Each cleared line gives you points</p>
+                        <p>• Game speeds up as you level up</p>
+                        <p>• Game ends when animals reach the top</p>
+                    </div>
+                    <button id="start-btn" class="btn-primary">Start Playing!</button>
+                </div>
+
+                <div id="play-screen" class="screen">
+                    <div class="game-area-container">
+                        <div id="game-area" class="game-area">
+                            <!-- Game grid will be generated here -->
+                        </div>
+                        <div class="side-panel">
+                            <div class="controls-panel">
+                                <h3>Controls</h3>
+                                <div class="control-item">
+                                    <span class="key">←→</span>
+                                    <span class="action">Move</span>
+                                </div>
+                                <div class="control-item">
+                                    <span class="key">↓</span>
+                                    <span class="action">Drop</span>
+                                </div>
+                                <div class="control-item">
+                                    <span class="key">Space</span>
+                                    <span class="action">Rotate</span>
+                                </div>
+                                <div class="control-item">
+                                    <span class="key">P</span>
+                                    <span class="action">Pause</span>
+                                </div>
+                            </div>
+                            <div class="next-panel">
+                                <h3>Next Block</h3>
+                                <div id="next-block-preview" class="next-block-preview"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="game-over-screen" class="screen">
+                    <h2>Game Over!</h2>
+                    <div class="final-stats">
+                        <p>Final Score: <span id="final-score">0</span></p>
+                        <p>Lines Cleared: <span id="final-lines">0</span></p>
+                        <p>Level Reached: <span id="final-level">1</span></p>
+                        <p>Animals Placed: <span id="final-blocks">0</span></p>
+                    </div>
+                    <button id="restart-btn" class="btn-primary">Play Again</button>
+                </div>
+
+                <div id="pause-screen" class="screen">
+                    <h2>Game Paused</h2>
+                    <p>Press P to resume or click the button below</p>
+                    <button id="resume-btn" class="btn-primary">Resume Game</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="blocks-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a House - Building Game</title>
+    <link rel="stylesheet" href="house-style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🏠 Create Your Dream House</h1>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">Budget:</span>
+                    <span id="budget">💰 5000</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Rooms:</span>
+                    <span id="rooms">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Items:</span>
+                    <span id="items">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Sound:</span>
+                    <button id="sound-toggle" class="sound-btn">🔊</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <div class="game-area">
+                <div class="building-zone">
+                    <div id="house-canvas" class="house-canvas">
+                        <div class="grid-overlay"></div>
+                    </div>
+                </div>
+                
+                <div class="toolbar">
+                    <div class="tool-section">
+                        <h3>🏗️ Foundation</h3>
+                        <div class="tool-group">
+                            <button class="tool-btn foundation-btn active" data-tool="wall" data-cost="50">
+                                <div class="tool-icon">🧱</div>
+                                <span>Wall</span>
+                                <span class="cost">$50</span>
+                            </button>
+                            <button class="tool-btn foundation-btn" data-tool="door" data-cost="100">
+                                <div class="tool-icon">🚪</div>
+                                <span>Door</span>
+                                <span class="cost">$100</span>
+                            </button>
+                            <button class="tool-btn foundation-btn" data-tool="window" data-cost="75">
+                                <div class="tool-icon">🪟</div>
+                                <span>Window</span>
+                                <span class="cost">$75</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tool-section">
+                        <h3>🛏️ Bedroom Furniture</h3>
+                        <div class="tool-group">
+                            <button class="tool-btn furniture-btn" data-tool="bed" data-cost="200">
+                                <div class="tool-icon">🛏️</div>
+                                <span>Bed</span>
+                                <span class="cost">$200</span>
+                            </button>
+                            <button class="tool-btn furniture-btn" data-tool="nightstand" data-cost="120">
+                                <div class="tool-icon">🛏️</div>
+                                <span>Nightstand</span>
+                                <span class="cost">$120</span>
+                            </button>
+                            <button class="tool-btn furniture-btn" data-tool="dresser" data-cost="180">
+                                <div class="tool-icon">🗄️</div>
+                                <span>Dresser</span>
+                                <span class="cost">$180</span>
+                            </button>
+                            <button class="tool-btn furniture-btn" data-tool="wardrobe" data-cost="250">
+                                <div class="tool-icon">👔</div>
+                                <span>Wardrobe</span>
+                                <span class="cost">$250</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tool-section">
+                        <h3>🛋️ Living Room</h3>
+                        <div class="tool-group">
+                            <button class="tool-btn furniture-btn" data-tool="sofa" data-cost="300">
+                                <div class="tool-icon">🛋️</div>
+                                <span>Sofa</span>
+                                <span class="cost">$300</span>
+                            </button>
+                            <button class="tool-btn furniture-btn" data-tool="coffee-table" data-cost="150">
+                                <div class="tool-icon">🪑</div>
+                                <span>Coffee Table</span>
+                                <span class="cost">$150</span>
+                            </button>
+                            <button class="tool-btn furniture-btn" data-tool="armchair" data-cost="200">
+                                <div class="tool-icon">🪑</div>
+                                <span>Armchair</span>
+                                <span class="cost">$200</span>
+                            </button>
+                            <button class="tool-btn furniture-btn" data-tool="bookshelf" data-cost="120">
+                                <div class="tool-icon">📚</div>
+                                <span>Bookshelf</span>
+                                <span class="cost">$120</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tool-section">
+                        <h3>🍳 Kitchen Furniture</h3>
+                        <div class="tool-group">
+                            <button class="tool-btn furniture-btn" data-tool="kitchen-table" data-cost="180">
+                                <div class="tool-icon">🪑</div>
+                                <span>Kitchen Table</span>
+                                <span class="cost">$180</span>
+                            </button>
+                            <button class="tool-btn furniture-btn" data-tool="kitchen-chair" data-cost="80">
+                                <div class="tool-icon">🪑</div>
+                                <span>Kitchen Chair</span>
+                                <span class="cost">$80</span>
+                            </button>
+                            <button class="tool-btn furniture-btn" data-tool="cabinet" data-cost="150">
+                                <div class="tool-icon">🗄️</div>
+                                <span>Cabinet</span>
+                                <span class="cost">$150</span>
+                            </button>
+                            <button class="tool-btn furniture-btn" data-tool="island" data-cost="400">
+                                <div class="tool-icon">🏝️</div>
+                                <span>Kitchen Island</span>
+                                <span class="cost">$400</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tool-section">
+                        <h3>🛁 Bathroom</h3>
+                        <div class="tool-group">
+                            <button class="tool-btn furniture-btn" data-tool="toilet" data-cost="200">
+                                <div class="tool-icon">🚽</div>
+                                <span>Toilet</span>
+                                <span class="cost">$200</span>
+                            </button>
+                            <button class="tool-btn furniture-btn" data-tool="bathtub" data-cost="300">
+                                <div class="tool-icon">🛁</div>
+                                <span>Bathtub</span>
+                                <span class="cost">$300</span>
+                            </button>
+                            <button class="tool-btn furniture-btn" data-tool="sink" data-cost="150">
+                                <div class="tool-icon">🚰</div>
+                                <span>Sink</span>
+                                <span class="cost">$150</span>
+                            </button>
+                            <button class="tool-btn furniture-btn" data-tool="shower" data-cost="250">
+                                <div class="tool-icon">🚿</div>
+                                <span>Shower</span>
+                                <span class="cost">$250</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tool-section">
+                        <h3>🍳 Appliances</h3>
+                        <div class="tool-group">
+                            <button class="tool-btn appliance-btn" data-tool="fridge" data-cost="400">
+                                <div class="tool-icon">🧊</div>
+                                <span>Fridge</span>
+                                <span class="cost">$400</span>
+                            </button>
+                            <button class="tool-btn appliance-btn" data-tool="stove" data-cost="250">
+                                <div class="tool-icon">🔥</div>
+                                <span>Stove</span>
+                                <span class="cost">$250</span>
+                            </button>
+                            <button class="tool-btn appliance-btn" data-tool="tv" data-cost="500">
+                                <div class="tool-icon">📺</div>
+                                <span>TV</span>
+                                <span class="cost">$500</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tool-section">
+                        <h3>🎨 Decoration</h3>
+                        <div class="tool-group">
+                            <button class="tool-btn decoration-btn" data-tool="plant" data-cost="30">
+                                <div class="tool-icon">🪴</div>
+                                <span>Plant</span>
+                                <span class="cost">$30</span>
+                            </button>
+                            <button class="tool-btn decoration-btn" data-tool="lamp" data-cost="60">
+                                <div class="tool-icon">💡</div>
+                                <span>Lamp</span>
+                                <span class="cost">$60</span>
+                            </button>
+                            <button class="tool-btn decoration-btn" data-tool="picture" data-cost="40">
+                                <div class="tool-icon">🖼️</div>
+                                <span>Picture</span>
+                                <span class="cost">$40</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tool-section">
+                        <h3>🛠️ Tools</h3>
+                        <div class="tool-group">
+                            <button class="tool-btn tool-btn" data-tool="select" data-cost="0">
+                                <div class="tool-icon">👆</div>
+                                <span>Select</span>
+                                <span class="cost">Free</span>
+                            </button>
+                            <button class="tool-btn tool-btn" data-tool="delete" data-cost="0">
+                                <div class="tool-icon">🗑️</div>
+                                <span>Delete</span>
+                                <span class="cost">Free</span>
+                            </button>
+                            <button class="tool-btn tool-btn" data-tool="clear" data-cost="0">
+                                <div class="tool-icon">🧹</div>
+                                <span>Clear All</span>
+                                <span class="cost">Free</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <div class="room-info">
+                    <h3>🏠 House Info</h3>
+                    <div class="info-item">
+                        <span>Total Rooms:</span>
+                        <span id="total-rooms">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Total Cost:</span>
+                        <span id="total-cost">$0</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Remaining Budget:</span>
+                        <span id="remaining-budget">$5000</span>
+                    </div>
+                </div>
+
+                <div class="room-types">
+                    <h3>🏠 Room Types</h3>
+                    <div class="room-list">
+                        <div class="room-item">
+                            <span>🛏️ Bedroom</span>
+                            <span id="bedroom-count">0</span>
+                        </div>
+                        <div class="room-item">
+                            <span>🍳 Kitchen</span>
+                            <span id="kitchen-count">0</span>
+                        </div>
+                        <div class="room-item">
+                            <span>🛁 Bathroom</span>
+                            <span id="bathroom-count">0</span>
+                        </div>
+                        <div class="room-item">
+                            <span>🛋️ Living Room</span>
+                            <span id="livingroom-count">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievements">
+                    <h3>🏆 Achievements</h3>
+                    <div class="achievement-list">
+                        <div class="achievement" id="first-room">
+                            <span>🏠</span>
+                            <span>First Room</span>
+                            <span class="status">❌</span>
+                        </div>
+                        <div class="achievement" id="furnished-house">
+                            <span>🛋️</span>
+                            <span>Furnished House</span>
+                            <span class="status">❌</span>
+                        </div>
+                        <div class="achievement" id="budget-master">
+                            <span>💰</span>
+                            <span>Budget Master</span>
+                            <span class="status">❌</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="save-house" class="action-btn">💾 Save House</button>
+                    <button id="load-house" class="action-btn">📁 Load House</button>
+                    <button id="export-house" class="action-btn">📤 Export</button>
+                </div>
+            </div>
+        </main>
+
+        <div class="instructions">
+            <h3>🎮 How to Play:</h3>
+            <ul>
+                <li>Click on tools to select them</li>
+                <li>Click on the grid to place items</li>
+                <li>Use Select tool to move items</li>
+                <li>Use Delete tool to remove items</li>
+                <li>Manage your budget wisely!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="house-script.js"></script>
+</body>
+</html>

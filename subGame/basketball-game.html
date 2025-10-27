@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basketball Shooting Game</title>
+    <link rel="stylesheet" href="basketball-style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🏀 Basketball Shooting Challenge</h1>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Shots:</span>
+                    <span id="shots">0</span>
+                </div>
+                <div class="stat-label">
+                    <span class="stat-label">Accuracy:</span>
+                    <span id="accuracy">0%</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Level:</span>
+                    <span id="level">1</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div id="game-screen" class="game-screen">
+                <div id="start-screen" class="screen active">
+                    <h2>Welcome to Basketball Shooting!</h2>
+                    <p>Click and drag to aim, release to shoot!</p>
+                    <p>Hit the basket to score points. Each level gets more challenging!</p>
+                    <div class="controls">
+                        <p><strong>Controls:</strong></p>
+                        <p>🖱️ Click and drag to aim</p>
+                        <p>🏀 Release to shoot</p>
+                        <p>🎯 Hit the basket to score</p>
+                    </div>
+                    <button id="start-btn" class="btn-primary">Start Game</button>
+                </div>
+
+                <div id="play-screen" class="screen">
+                    <div id="game-area" class="game-area">
+                        <div id="basketball-court" class="basketball-court">
+                            <div id="hoop" class="hoop">
+                                <div class="rim"></div>
+                                <div class="backboard"></div>
+                                <div class="net"></div>
+                            </div>
+                            <div id="shooting-line" class="shooting-line"></div>
+                            <div id="power-meter" class="power-meter">
+                                <div id="power-bar" class="power-bar"></div>
+                            </div>
+                        </div>
+                        <div id="basketball" class="basketball"></div>
+                    </div>
+                </div>
+
+                <div id="game-over-screen" class="screen">
+                    <h2>Game Over!</h2>
+                    <div class="final-stats">
+                        <p>Final Score: <span id="final-score">0</span></p>
+                        <p>Shots Taken: <span id="final-shots">0</span></p>
+                        <p>Final Accuracy: <span id="final-accuracy">0%</span></p>
+                        <p>Level Reached: <span id="final-level">1</span></p>
+                    </div>
+                    <button id="restart-btn" class="btn-primary">Play Again</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="basketball-script.js"></script>
+</body>
+</html>
